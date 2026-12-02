@@ -11,6 +11,10 @@ WHEN exposing a new provider argument:
 - MUST: Review interactions with existing module inputs and defaults, including waiters and lifecycle behavior.
 - MUST: Document and plan-test dependent or incompatible combinations; enforce simple module-level rules with validation or a lifecycle precondition.
 
+WHEN a submodule that the root module calls has a variable with a computed default (resolved via a data source when null):
+- MUST: Forward it through the root module so root-module consumers can set it explicitly and bypass the data source.
+- MUST NOT: Leave a submodule-only variable as the only way to provide a value consumed by the root module; root-module consumers cannot set submodule variables directly.
+
 WHEN adding `validation` or `lifecycle` precondition:
 - MUST: only for simple checks (e.g. null/empty, enum membership, format, range).
 DEFAULT: Let the **rhcs** provider enforce complex cross-field and business rules; do not duplicate or tighten them.

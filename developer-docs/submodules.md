@@ -39,6 +39,13 @@ WHEN adding or changing Variables shared across IAM submodules (`account-iam-res
 
 - `aws_iam_role` with a computed `name` or `path` MUST set `force_detach_policies = true` — if the name changes, Terraform recreates the role and may attempt deletion before detaching its policies.
 
+## AWS data sources and IAM permissions
+
+WHEN adding or changing an AWS data source in a submodule:
+- MUST: Verify which IAM permissions it needs at plan time. `data.aws_caller_identity` needs no IAM permissions; most other IAM/STS data sources (for example `aws_iam_session_context`, `aws_iam_role`, `aws_iam_policy`) perform reads that require permissions the caller may not have.
+- MUST NOT: Introduce a new IAM permission requirement in a default path (when the user does not set an optional variable). An existing user upgrading the module can otherwise fail during plan without changing their configuration; treat this as a breaking change.
+- PREFER: An optional variable that lets users supply the value explicitly and skip the data source entirely, with the `count = var.x == null ? 1 : 0` pattern. The data source is a convenience default, not a requirement.
+
 ## Module-specific
 
 WHEN adding a new submodule — MUST add an entry to this section describing its
