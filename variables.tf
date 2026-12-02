@@ -12,6 +12,12 @@ variable "aws_billing_account_id" {
   description = "The AWS billing account identifier where all resources are billed. If no information is provided, the data will be retrieved from the currently connected account."
 }
 
+variable "aws_account_arn" {
+  type        = string
+  default     = null
+  description = "AWS account ARN for cluster creator. Use in CI/CD with STS assume-role to avoid drift from dynamic session ARNs. Provide stable role ARN (e.g., arn:aws:iam::123456789012:role/MyRole). If not provided, automatically detected from the currently connected account."
+}
+
 variable "openshift_version" {
   type        = string
   description = "Desired version of OpenShift for the cluster, for example '4.1.0'. If version is greater than the currently running version, an upgrade will be scheduled."

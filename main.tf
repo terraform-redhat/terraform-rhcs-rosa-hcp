@@ -92,6 +92,7 @@ module "rosa_cluster_hcp" {
   etcd_kms_key_arn                  = var.etcd_kms_key_arn
   kms_key_arn                       = var.kms_key_arn
   aws_billing_account_id            = var.aws_billing_account_id
+  aws_account_arn                   = var.aws_account_arn
   ec2_metadata_http_tokens          = var.ec2_metadata_http_tokens
   base_dns_domain                   = var.create_dns_domain_reservation ? rhcs_dns_domain.dns_domain[0].id : var.base_dns_domain
   domain_prefix                     = var.domain_prefix
