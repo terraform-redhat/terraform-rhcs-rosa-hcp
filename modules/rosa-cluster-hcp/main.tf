@@ -28,6 +28,8 @@ locals {
     oidc_config_id           = var.oidc_config_id,
     trust_policy_external_id = var.trust_policy_external_id
   }
+  # For CI/CD with assume-role: pass aws_account_arn variable to avoid drift from dynamic session ARNs
+  # For regular users: defaults to caller_identity ARN
   aws_account_arn   = var.aws_account_arn == null ? data.aws_caller_identity.current[0].arn : var.aws_account_arn
   create_admin_user = var.create_admin_user
   admin_credentials = var.admin_credentials_username == null && var.admin_credentials_password == null ? (

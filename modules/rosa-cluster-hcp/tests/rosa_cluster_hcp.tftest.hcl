@@ -893,3 +893,52 @@ run "tags_empty_map_plan" {
     error_message = "tags = {} must reach rhcs_cluster_rosa_hcp as an empty map, not null."
   }
 }
+
+# Test that rosa_creator_arn uses the provided aws_account_arn variable when specified.
+# This allows CI/CD users with STS assume-role to pass a stable role ARN instead of dynamic session ARN.
+mock_provider "aws" {
+  alias = "sts_assume_role"
+
+  mock_data "aws_partition" {
+    defaults = {
+      dns_suffix         = "amazonaws.com"
+      id                 = "aws"
+      partition          = "aws"
+      reverse_dns_prefix = "amazonaws.com"
+    }
+  }
+
+  mock_data "aws_caller_identity" {
+    defaults = {
+      account_id = "123456789012"
+      arn        = "arn:aws:sts::123456789012:assumed-role/GitLabRunner/GitLabRunner-81881107-2938978096"
+      user_id    = "AIDACKCEVSQ6C2EXAMPLE"
+    }
+  }
+
+  mock_data "aws_subnet" {
+    defaults = {
+      availability_zone = "us-east-1a"
+      id                = "subnet-fake12345"
+    }
+  }
+}
+
+run "rosa_creator_arn_uses_provided_aws_account_arn" {
+  command = plan
+
+  providers = {
+    aws  = aws.sts_assume_role
+    rhcs = rhcs.import_sim
+  }
+
+  variables {
+    aws_account_arn = "arn:aws:iam::123456789012:role/GitLabRunner"
+    aws_account_id  = null
+  }
+
+  assert {
+    condition     = rhcs_cluster_rosa_hcp.rosa_hcp_cluster.properties["rosa_creator_arn"] == "arn:aws:iam::123456789012:role/GitLabRunner"
+    error_message = "rosa_creator_arn must use the provided aws_account_arn variable when specified (for CI/CD with STS assume-role to avoid drift from dynamic session ARNs)."
+  }
+}
