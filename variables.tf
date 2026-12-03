@@ -15,7 +15,7 @@ variable "aws_billing_account_id" {
 variable "aws_account_arn" {
   type        = string
   default     = null
-  description = "AWS account ARN for cluster creator. Use in CI/CD with STS assume-role to avoid drift from dynamic session ARNs. Provide stable role ARN (e.g., arn:aws:iam::123456789012:role/MyRole). If not provided, automatically detected from the currently connected account."
+  description = "AWS account ARN for cluster creator. Use in CI/CD with STS assume-role to avoid drift from dynamic session ARNs. Provide stable role ARN (e.g., arn:aws:iam::123456789012:role/MyRole). If not provided, automatically detected from the currently connected account. If properties.rosa_creator_arn is set, it takes precedence over aws_account_arn. Remove that property to use aws_account_arn."
 }
 
 variable "openshift_version" {
