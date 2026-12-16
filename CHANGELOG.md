@@ -1,3 +1,20 @@
+## 1.7.8 (15 Dec, 2026)
+
+FEATURES:
+   * Support day-2 AWS tag edits for HCP clusters
+   * Add auto-node feature
+   * Expose RHCS 1.7.13 external authentication
+
+ENHANCEMENTS:
+ * Bug fixes
+   * Add optional aws_account_arn variable to avoid drift in CI/CD
+   * Stop logging example environment values
+ * Chores
+   * Add reviewer and approver to OWNERS
+ * Documentation
+   * Document rosa_creator_arn properties precedence
+   * Document AWS data-source permissions
+
 ## 1.7.7 (12 Nov, 2026)
 
 FEATURES:
